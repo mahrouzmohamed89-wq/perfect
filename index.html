@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Community | مجتمع التقنية</title>
+        <link rel="stylesheet" href="styles.css">
+    
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap">
+    <style>
+        :root {
+            --primary-dark: #0A1929; /* ازرق غامق جداً */
+            --primary-blue: #132F4C; /* ازرق غامق */
+            --accent-blue: #0059B2; /* ازرق متوسط */
+            --light-accent: #3399FF; /* ازرق فاتح للتأكيد */
+            --text-light: #E6F7FF; /* نص فاتح */
+            --gray-bg: #0D1B2A; /* خلفية أقسام */
+            --card-bg: #1A2C42; /* خلفية البطاقات */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ========== شريط التنقل ========== */
+        header {
+            background-color: rgba(10, 25, 41, 0.98);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 30, 60, 0.4);
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+            filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(51, 153, 255, 0.5));
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--light-accent), #80ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #a3d5ff;
+            margin-top: -5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            transition: all 0.3s;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--light-accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--light-accent), transparent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ========== البانر الرئيسي ========== */
+        .hero-banner {
+            margin-top: 80px;
+            height: 500px;
+            background: 
+                linear-gradient(to bottom, rgba(10, 25, 41, 0.85), rgba(19, 47, 76, 0.9)),
+                url('https://b.top4top.io/p_3636x1l101.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-overlay {
+            padding: 2rem;
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .banner-overlay h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .banner-overlay p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: #c2e5ff;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #5865F2, #4752c4);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
+        }
+        
+        .discord-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(88, 101, 242, 0.6);
+            gap: 18px;
+        }
+        
+        .discord-btn i {
+            font-size: 1.5rem;
+        }
+        
+        /* ========== قسم المجتمع والروابط ========== */
+        .community-section {
+            padding: 100px 5%;
+            background-color: var(--gray-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-blue), var(--light-accent));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #a3d5ff;
+            max-width: 700px;
+            margin: 25px auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .links-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+        
+        .link-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(51, 153, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent-blue), var(--light-accent));
+        }
+        
+        .link-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 30, 60, 0.3);
+            border-color: rgba(51, 153, 255, 0.4);
+        }
+        
+        .link-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(51, 153, 255, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(51, 153, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(51, 153, 255, 0); }
+        }
+        
+        .link-card h3 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .link-card p {
+            color: #b3d9ff;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: rgba(51, 153, 255, 0.1);
+            color: var(--light-accent);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid rgba(51, 153, 255, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .link-button:hover {
+            background-color: rgba(51, 153, 255, 0.25);
+            gap: 15px;
+            transform: scale(1.05);
+        }
+        
+        /* ========== قسم الخدمات ========== */
+        .services {
+            padding: 100px 5%;
+            background-color: var(--primary-dark);
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(51, 153, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 20, 40, 0.4);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .service-card p {
+            color: #b3d9ff;
+            margin-bottom: 25px;
+        }
+        
+        /* ========== الفوتر ========== */
+        footer {
+            background-color: #0A1420;
+            padding: 70px 5% 30px;
+            border-top: 1px solid rgba(51, 153, 255, 0.15);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--light-accent), #99ddff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo p {
+            color: #a3d5ff;
+            line-height: 1.7;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(51, 153, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--light-accent);
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-5px) rotate(8deg);
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-blue), transparent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-links a {
+            color: #b3d9ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-accent);
+            padding-right: 8px;
+        }
+        
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+        
+        .footer-contact p {
+            color: #b3d9ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .footer-contact i {
+            color: var(--light-accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #8bb8e6;
+            font-size: 0.9rem;
+        }
+        
+        /* ========== تأثيرات الحركة ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========== تصميم متجاوب ========== */
+        @media (max-width: 992px) {
+            .banner-overlay h2 {
+                font-size: 2.6rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .hero-banner {
+                height: 450px;
+                margin-top: 120px;
+            }
+            
+            .banner-overlay h2 {
+                font-size: 2.2rem;
+            }
+            
+            .banner-overlay p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .link-card, .service-card {
+                padding: 30px 20px;
+            }
+            
+            .links-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            
+            .hero-banner {
+                height: 400px;
+            }
+            
+            .banner-overlay h2 {
+                font-size: 1.9rem;
+            }
+            
+            .banner-overlay p {
+                font-size: 1rem;
+            }
+            
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* عناصر عائمة للخلفية */
+        .floating-elem {
+            position: absolute;
+            background: rgba(51, 153, 255, 0.07);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .floating-1 {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 8%;
+            animation: float 18s infinite linear;
+        }
+        
+        .floating-2 {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            right: 10%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, 40px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 60px) rotate(240deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <!-- هنا سيتم وضع الشعار عند توفره -->
+                <div class="logo-placeholder">
+                    <i class="fas fa-users logo-img" style="font-size: 2.5rem; color: #3399FF;"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Perfect Community</h1>
+                    <p>مجتمع التقنية والإبداع</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                  <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">حولنا</a></li>
+    <li><a href="rules.html">القوانين</a></li>
+    <li><a href="discordgaming.html">مجتمع ديسكورد</a></li>
+       
+                <li><a href="#community">المجتمع</a></li>
+                <li><a href="#services">الخدمات</a></li>
+             
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- البانر الرئيسي -->
+    <section id="home" class="hero-banner">
+        <div class="floating-elem floating-1"></div>
+        <div class="floating-elem floating-2"></div>
+        <div class="banner-overlay">
+            <h2>مرحبًا بكم في Perfect Community</h2>
+            <p>أكبر مجتمع تقني عربي يجمع المطورين والمصممين والمبدعين. انضم إلى آلاف الأعضاء واستفد من الخدمات الحصرية والدعم الفني المتخصص.</p>
+            <a href="https://discord.gg/perfect-network-rp-1179020146325598248" target="_blank" class="discord-btn">
+                <i class="fab fa-discord"></i> انضم إلى سيرفر الديسكورد
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم المجتمع والروابط -->
+    <section id="community" class="community-section">
+        <div class="section-title">
+            <h2>مجتمع Perfect Community</h2>
+            <p>نحن مجتمع تقني متميز يركز على تقديم الحلول البرمجية والتصميمية، ونسعى لخلق بيئة تعاونية للمهتمين بمجال التكنولوجيا. انضم إلينا وكن جزءًا من رحلتنا.</p>
+        </div>
+        
+        <div class="links-container">
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <h3>سيرفر الديسكورد</h3>
+                <p>انضم إلى مجتمعنا النشط على ديسكورد للتواصل المباشر مع الأعضاء، المشاركة في المناقشات التقنية، والحصول على دعم فوري من الخبراء.</p>
+                <a href="https://discord.gg/perfect-network-rp-1179020146325598248" target="_blank" class="link-button">
+                    <i class="fas fa-external-link-alt"></i> انضم الآن
+                </a>
+            </div>
+            
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h3>إدارة المجتمع</h3>
+                <p>تعرف على فريق إدارة المجتمع، سياسات المشاركة، وكيفية التواصل مع الإدارة لأي استفسار أو اقتراح لتطوير المجموعة.</p>
+                <a href="#about.htlml" class="link-button">
+                    <i class="fas fa-arrow-left"></i> زيارة صفحة الإدارة
+                </a>
+            </div>
+            
+            <div class="link-card">
+                <div class="link-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3>الدعم والمساعدة</h3>
+                <p>لديك مشروع أو فكرة تحتاج للمساعدة؟ فريقنا من المطورين والمصممين جاهز لتقديم الاستشارات والدعم التقني المتخصص.</p>
+                <a href="#support" class="link-button">
+                    <i class="fas fa-question-circle"></i> طلب مساعدة
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section id="services" class="services">
+        <div class="section-title">
+            <h2>خدماتنا المتخصصة</h2>
+            <p>نقدم مجموعة متكاملة من الخدمات التقنية التي تتميز بالجودة والاحترافية، مصممة خصيصًا لتلبية احتياجات الأعضاء والمشاريع التقنية.</p>
+        </div>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>تصميم مواقع احترافية</h3>
+                <p>تصميم واجهات مواقع جذابة وسهلة الاستخدام تعكس هوية علامتك التجارية وتجذب عملاءك المحتملين بأحدث تقنيات التصميم.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>برمجة وتطوير المواقع</h3>
+                <p>تطوير مواقع ويب متكاملة باستخدام أحدث التقنيات البرمجية، مع ضمان السرعة والأداء العالي والتوافق مع جميع الأجهزة.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fab fa-discord"></i>
+                </div>
+                <h3>برمجة بوتات ديسكورد</h3>
+                <p>تصميم وبرمجة بوتات ديسكورد مخصصة لإدارة سيرفراتك بأوامر متقدمة تلبي احتياجات مجتمعك وتضمن تفاعل الأعضاء.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Perfect Community</h2>
+                <p>أكبر مجتمع تقني عربي يجمع المطورين والمصممين والمبدعين تحت مظلة واحدة. نهدف لخلق بيئة تعليمية وتفاعلية لنشر المعرفة التقنية.</p>
+                <div class="social-icons">
+                    <a href="https://discord.gg/perfect-network-rp-1179020146325598248" target="_blank" class="social-icon">
+                        <i class="fab fa-discord"></i>
+                    </a>
+
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="#community"><i class="fas fa-chevron-left"></i> المجتمع</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-left"></i> الخدمات</a></li>
+                    <li><a href="https://discord.gg/perfect-network-rp-1179020146325598248" target="_blank"><i class="fas fa-chevron-left"></i> سيرفر الديسكورد</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>معلومات التواصل</h3>
+                <p><i class="fas fa-users"></i> مجتمع Perfect Community</p>
+                <p><i class="fas fa-headset"></i> الدعم متاح 24/7 على الديسكورد</p>
+                <p><i class="fas fa-envelope"></i> </p>
+                <p><i class="fas fa-globe"></i> جميع الخدمات متاحة لأعضاء المجتمع</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Perfect Community. جميع الحقوق محفوظة | تم التطوير والتصميم بواسطة فريق Perfect Community</p>
+        </div>
+    </footer>
+
+    <script>
+        // تأثيرات التنقل الناعمة
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // تغيير لون الهيدر عند التمرير
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 150) {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.98)';
+                header.style.padding = '0.8rem 5%';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.95)';
+                header.style.padding = '1rem 5%';
+                header.style.backdropFilter = 'none';
+            }
+        });
+        
+        // إضافة تأثيرات ظهور العناصر عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات الظهور
+        document.querySelectorAll('.link-card, .service-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // محاكاة تحميل البانر والشعار (عندما تكون الروابط متاحة)
+        window.addEventListener('load', function() {
+            // يمكنك إضافة الكود هنا لتحميل الصور عند توفر الروابط
+            console.log('لتحميل البانر والشعار، استبدل العناصر النائبة بالروابط الفعلية');
+        });
+    </script>
+    <!-- نظام الحماية والتسجيل -->
+<!-- نظام الحماية والتنقل السلس -->
+<script src="sc.js"></script>
+
+<!-- إضافة أنماط للرسوم المتحركة -->
+<style>
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* إخفاء المؤشر عند التحميل */
+    .pc-loading * {
+        cursor: wait !important;
+    }
+</style>
+</body>
+</html>

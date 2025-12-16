@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - Perfect Community | مجتمع التقنية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap">
+    <style>
+        :root {
+            --primary-dark: #0A1929;
+            --primary-blue: #132F4C;
+            --accent-blue: #0059B2;
+            --light-accent: #3399FF;
+            --text-light: #E6F7FF;
+            --gray-bg: #0D1B2A;
+            --card-bg: #1A2C42;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ========== شريط التنقل ========== */
+        header {
+            background-color: rgba(10, 25, 41, 0.98);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 30, 60, 0.4);
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--light-accent), #80ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #a3d5ff;
+            margin-top: -5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            transition: all 0.3s;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--light-accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--light-accent), transparent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ========== بانر الصفحة ========== */
+        .page-banner {
+            margin-top: 80px;
+            height: 350px;
+            background: 
+                linear-gradient(to bottom, rgba(10, 25, 41, 0.85), rgba(19, 47, 76, 0.9)),
+                url('https://b.top4top.io/p_3636x1l101.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            padding: 2rem;
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .banner-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .banner-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: #c2e5ff;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        /* ========== قسم عن السيرفر ========== */
+        .about-server {
+            padding: 100px 5%;
+            background-color: var(--gray-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-blue), var(--light-accent));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #a3d5ff;
+            max-width: 700px;
+            margin: 25px auto 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .server-info {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .server-stats {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            border: 1px solid rgba(51, 153, 255, 0.15);
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-item i {
+            color: var(--light-accent);
+            font-size: 1.5rem;
+            width: 40px;
+        }
+        
+        .stat-text h4 {
+            font-size: 1.1rem;
+            color: #b3d9ff;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--light-accent);
+            text-shadow: 0 0 10px rgba(51, 153, 255, 0.3);
+        }
+        
+        .server-description {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #c2e5ff;
+        }
+        
+        .server-description p {
+            margin-bottom: 25px;
+        }
+        
+        /* ========== قسم فريق الإدارة ========== */
+        .management-team {
+            padding: 100px 5%;
+            background-color: var(--primary-dark);
+        }
+        
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 60px;
+        }
+        
+        .member-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(51, 153, 255, 0.1);
+            text-align: center;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 20, 40, 0.4);
+            border-color: rgba(51, 153, 255, 0.3);
+        }
+        
+        .member-header {
+            padding: 30px 20px 20px;
+            background: linear-gradient(to bottom, var(--accent-blue), transparent);
+        }
+        
+        .member-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            background-color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--light-accent);
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-name {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+        
+        .member-role {
+            color: var(--light-accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .member-body {
+            padding: 25px 20px;
+        }
+        
+        .member-bio {
+            color: #b3d9ff;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .skill-tag {
+            background-color: rgba(51, 153, 255, 0.15);
+            color: #99ddff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(51, 153, 255, 0.2);
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(51, 153, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-accent);
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* ========== قسم العملاء ========== */
+        .our-clients {
+            padding: 100px 5%;
+            background-color: var(--gray-bg);
+        }
+        
+        .clients-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .client-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .client-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 20, 40, 0.3);
+            border-color: rgba(51, 153, 255, 0.3);
+        }
+        
+        .client-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--light-accent);
+            border: 2px solid rgba(51, 153, 255, 0.2);
+        }
+        
+        .client-logo img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+        
+        .client-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .client-review {
+            color: #b3d9ff;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .client-project {
+            color: var(--light-accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            background-color: rgba(51, 153, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* ========== قسم الانضمام ========== */
+        .join-community {
+            padding: 100px 5%;
+            background-color: var(--primary-dark);
+            text-align: center;
+        }
+        
+        .join-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .join-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+        
+        .join-content p {
+            font-size: 1.2rem;
+            color: #c2e5ff;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .discord-btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #5865F2, #4752c4);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
+        }
+        
+        .discord-btn-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(88, 101, 242, 0.6);
+            gap: 20px;
+        }
+        
+        /* ========== الفوتر ========== */
+        footer {
+            background-color: #0A1420;
+            padding: 70px 5% 30px;
+            border-top: 1px solid rgba(51, 153, 255, 0.15);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--light-accent), #99ddff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo p {
+            color: #a3d5ff;
+            line-height: 1.7;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(51, 153, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--light-accent);
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-5px) rotate(8deg);
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-blue), transparent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-links a {
+            color: #b3d9ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-accent);
+            padding-right: 8px;
+        }
+        
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #8bb8e6;
+            font-size: 0.9rem;
+        }
+        
+        /* ========== تأثيرات الحركة ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========== تصميم متجاوب ========== */
+        @media (max-width: 992px) {
+            .banner-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .page-banner {
+                height: 300px;
+                margin-top: 120px;
+            }
+            
+            .banner-content h1 {
+                font-size: 2.3rem;
+            }
+            
+            .banner-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .team-container,
+            .clients-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            
+            .server-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-container,
+            .clients-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .join-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* عناصر عائمة للخلفية */
+        .floating-elem {
+            position: absolute;
+            background: rgba(51, 153, 255, 0.07);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .floating-1 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation: float 20s infinite linear;
+        }
+        
+        .floating-2 {
+            width: 70px;
+            height: 70px;
+            bottom: 15%;
+            right: 8%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(25px, 35px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-15px, 50px) rotate(240deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <div class="logo-text">
+                    <h1>Perfect Community</h1>
+                    <p>مجتمع التقنية والإبداع</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                                <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">حولنا</a></li>
+    <li><a href="rules.html">القوانين</a></li>
+    <li><a href="discordgaming.html">مجتمع ديسكورد</a></li>
+    
+                <li><a href="#community">المجتمع</a></li>
+                <li><a href="#services">الخدمات</a></li>
+              
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بانر الصفحة -->
+    <section class="page-banner">
+        <div class="floating-elem floating-1"></div>
+        <div class="floating-elem floating-2"></div>
+        <div class="banner-content">
+            <h1>من نحن</h1>
+            <p>تعرف على فريق Perfect Community، تاريخنا، إنجازاتنا، والعملاء الذين نفتخر بالتعامل معهم</p>
+        </div>
+    </section>
+
+    <!-- قسم عن السيرفر -->
+    <section class="about-server">
+        <div class="section-title">
+            <h2>عن سيرفر Perfect Community</h2>
+            <p>مجتمعنا التقني الذي يجمع المبدعين والمطورين والمصممين تحت سقف واحد</p>
+        </div>
+        
+        <div class="server-info">
+            <div class="server-stats">
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-text">
+                        <h4>أعضاء نشطين</h4>
+                        <div class="stat-value">1200+</div>
+                    </div>
+                </div>
+                
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="stat-text">
+                        <h4>سنوات من الخبرة</h4>
+                        <div class="stat-value">4+</div>
+                    </div>
+                </div>
+                
+                <div class="stat-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <div class="stat-text">
+                        <h4>مشاريع مكتملة</h4>
+                        <div class="stat-value">0+</div>
+                    </div>
+                </div>
+                
+                <div class="stat-item">
+                    <i class="fas fa-headset"></i>
+                    <div class="stat-text">
+                        <h4>دعم فني</h4>
+                        <div class="stat-value">24/7</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="server-description">
+                <p>تأسس سيرفر Perfect Community في عام 2021 كمجتمع تقني صغير يهدف إلى جمع المطورين والمصممين الناطقين بالعربية تحت مظلة واحدة.</p>
+                
+                <p>على مر السنين، تطور مجتمعنا ليصبح أحد أبرز المجتمعات التقنية العربية، حيث نقدم بيئة تعليمية وتفاعلية غنية تساعد الأعضاء على تطوير مهاراتهم وبناء مشاريعهم.</p>
+                
+                <p>نؤمن بأن التقنية يجب أن تكون متاحة للجميع، لذلك نسعى دائمًا لتقديم محتوى تعليمي مجاني، ورش عمل، ودعم فني متخصص لأعضاء مجتمعنا.</p>
+                
+                <p>يتميز سيرفرنا بفريق إدارة نشط ومحترف، قنوات متخصصة في مختلف المجالات التقنية، وأجواء تعاونية تشجع على تبادل المعرفة والخبرات.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فريق الإدارة -->
+    <section class="management-team">
+        <div class="section-title">
+            <h2>فريق الإدارة</h2>
+            <p>تعرف على الفريق المحترف الذي يدير ويسهر على تطوير Perfect Community</p>
+        </div>
+        
+        <div class="team-container">
+            <!-- العضو 1 -->
+<div class="member-card">
+    <div class="member-header">
+        <div class="member-img">
+            <img src="https://images-ext-1.discordapp.net/external/St2lqxP83niaAQSxkxmsFIOIpfRI8dK_12f-aeE4PHg/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/577758583429791744/d32aec0016f4706ae3203d34e6e2c3bb.png?format=webp&quality=lossless&width=656&height=656" alt="محمد عاصفة">
+        </div>
+        <h3 class="member-name">محمد عاصفة</h3>
+        <div class="member-role">المؤسس</div>
+    </div>
+    <div class="member-body">
+        <p class="member-bio">مطور ومبرمج بخبرة تزيد عن 4 سنوات، أسس Perfect Community بهدف إنشاء مجتمع تقني عربي متميز. متخصص في تطوير الويب وأنظمة إدارة المحتوى.</p>
+        <div class="member-skills">
+            <span class="skill-tag">تطوير الويب</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">Lua</span>
+            <span class="skill-tag">مصمم صور محترف</span>
+        </div>
+        <div class="member-social">
+            
+            <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+        </div>
+    </div>
+</div>
+            
+
+        </div>
+    </section>
+
+    <!-- قسم العملاء -->
+    <section class="our-clients">
+        <div class="section-title">
+            <h2>عملاؤنا</h2>
+            <p>نفتخر بالتعاون مع هذه الشركات والمشاريع المتميزة التي أثقوا بنا لتحقيق رؤاهم الرقمية</p>
+        </div>
+        
+        <div class="clients-container">
+       
+        
+            
+            <!-- عميل 3 -->
+            <div class="client-card">
+                <div class="client-logo">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3 class="client-name">مجتمع الألعاب</h3>
+                <p class="client-review">"صمموا وبرمجوا لنا بوت ديسكورد متقدم لإدارة مجتمعنا الذي يضم أكثر من 10 آلاف عضو. البوت سهل إدارة المجتمع بشكل كبير."</p>
+                <span class="client-project">بوت Discord متقدم</span>
+            </div>
+            
+       
+        </div>
+    </section>
+
+    <!-- قسم الانضمام -->
+    <section class="join-community">
+        <div class="join-content">
+            <h2>انضم إلى مجتمعنا</h2>
+            <p>سواء كنت مطورًا، مصممًا، أو مجرد مهتم بالتقنية، فإن Perfect Community هو المكان المثالي لك. انضم إلى آلاف الأعضاء واستفد من الخبرات والدعم الفني المتخصص.</p>
+            <a href="https://discord.gg/perfectcommunity" target="_blank" class="discord-btn-large">
+                <i class="fab fa-discord"></i> انضم إلى سيرفر الديسكورد
+            </a>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Perfect Community</h2>
+                <p>أكبر مجتمع تقني عربي يجمع المطورين والمصممين والمبدعين تحت مظلة واحدة. نهدف لخلق بيئة تعليمية وتفاعلية لنشر المعرفة التقنية.</p>
+                <div class="social-icons">
+                    <a href="https://discord.gg/perfect-network-rp-1179020146325598248" target="_blank" class="social-icon">
+                        <i class="fab fa-discord"></i>
+                    </a>
+       
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                    <li><a href="index.html#services"><i class="fas fa-chevron-left"></i> الخدمات</a></li>
+                    <li><a href="index.html#community"><i class="fas fa-chevron-left"></i> المجتمع</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>معلومات التواصل</h3>
+                <p><i class="fas fa-users"></i> مجتمع Perfect Community</p>
+                <p><i class="fas fa-headset"></i> الدعم متاح 24/7 على الديسكورد</p>
+            
+                <p><i class="fas fa-globe"></i> جميع الخدمات متاحة لأعضاء المجتمع</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Perfect Community. جميع الحقوق محفوظة | تم التطوير والتصميم بواسطة فريق Perfect Community</p>
+        </div>
+    </footer>
+
+    <script>
+        // تأثيرات التنقل الناعمة
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // تغيير لون الهيدر عند التمرير
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 150) {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.98)';
+                header.style.padding = '0.8rem 5%';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.95)';
+                header.style.padding = '1rem 5%';
+                header.style.backdropFilter = 'none';
+            }
+        });
+        
+        // إضافة تأثيرات ظهور العناصر عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات الظهور
+        document.querySelectorAll('.member-card, .client-card, .server-stats, .server-description').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+    <!-- نظام الحماية والتسجيل -->
+<!-- نظام الحماية والتنقل السلس -->
+<script src="sc.js"></script>
+
+<!-- إضافة أنماط للرسوم المتحركة -->
+<style>
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* إخفاء المؤشر عند التحميل */
+    .pc-loading * {
+        cursor: wait !important;
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجتمع الألعاب - Perfect Community | مجتمع التقنية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap">
+    <style>
+        :root {
+            --primary-dark: #0A1929;
+            --primary-blue: #132F4C;
+            --accent-blue: #0059B2;
+            --light-accent: #3399FF;
+            --text-light: #E6F7FF;
+            --gray-bg: #0D1B2A;
+            --card-bg: #1A2C42;
+            --warning-color: #FFA726;
+            --danger-color: #F44336;
+            --success-color: #4CAF50;
+            --info-color: #29B6F6;
+            --gaming-purple: #7289DA;
+            --gaming-pink: #FF73FA;
+            --gaming-green: #43B581;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ========== شريط التنقل ========== */
+        header {
+            background-color: rgba(10, 25, 41, 0.98);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 30, 60, 0.4);
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--gaming-purple), var(--gaming-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #a3d5ff;
+            margin-top: -5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            transition: all 0.3s;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--light-accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--light-accent), transparent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ========== بانر الصفحة ========== */
+        .page-banner {
+            margin-top: 80px;
+            height: 400px;
+            background: 
+                linear-gradient(to bottom, rgba(114, 137, 218, 0.85), rgba(19, 47, 76, 0.95)),
+                url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            padding: 2rem;
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .banner-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+            background: linear-gradient(to right, #fff, #FF73FA);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .banner-content p {
+            font-size: 1.3rem;
+            color: #e0e7ff;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .discord-join-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: linear-gradient(to right, var(--gaming-purple), #5a6fcf);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(114, 137, 218, 0.4);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .discord-join-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(114, 137, 218, 0.6);
+        }
+        
+        /* ========== إحصائيات المجتمع ========== */
+        .stats-section {
+            padding: 50px 5%;
+            background-color: var(--gray-bg);
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .stat-card {
+            background-color: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(114, 137, 218, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(114, 137, 218, 0.2);
+            border-color: var(--gaming-purple);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--gaming-purple);
+        }
+        
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: #b3d9ff;
+        }
+        
+        /* ========== قسم الأونرات ========== */
+        .owners-section {
+            padding: 50px 5% 80px;
+            background-color: var(--primary-dark);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gaming-purple), var(--gaming-pink));
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: #b3d9ff;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .owners-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .owner-card {
+            background: linear-gradient(135deg, var(--card-bg) 60%, rgba(114, 137, 218, 0.1));
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(114, 137, 218, 0.2);
+            transition: all 0.4s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .owner-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(114, 137, 218, 0.3);
+            border-color: var(--gaming-purple);
+        }
+        
+        .owner-header {
+            background: linear-gradient(to right, var(--gaming-purple), var(--primary-blue));
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .owner-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            background-color: #2c2f33;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .owner-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .owner-name {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .owner-role {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffcc00;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .owner-body {
+            padding: 25px;
+        }
+        
+        .owner-desc {
+            color: #b3d9ff;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .owner-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .skill-tag {
+            background-color: rgba(114, 137, 218, 0.15);
+            color: #b3d9ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .owner-contact {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .contact-btn {
+            flex: 1;
+            padding: 12px;
+            background-color: rgba(114, 137, 218, 0.2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--gaming-purple);
+        }
+        
+        /* ========== قسم الألعاب المتوفرة ========== */
+        .games-section {
+            padding: 50px 5% 80px;
+            background-color: var(--gray-bg);
+        }
+        
+        .games-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .game-filter-btn {
+            padding: 12px 25px;
+            background-color: var(--card-bg);
+            color: #b3d9ff;
+            border: 1px solid rgba(114, 137, 218, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .game-filter-btn:hover,
+        .game-filter-btn.active {
+            background-color: var(--gaming-purple);
+            color: white;
+            border-color: var(--gaming-purple);
+        }
+        
+        .games-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(114, 137, 218, 0.1);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: var(--gaming-purple);
+        }
+        
+        .game-image {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .game-category {
+            background-color: var(--gaming-purple);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .game-body {
+            padding: 25px;
+        }
+        
+        .game-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .game-desc {
+            color: #b3d9ff;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .game-stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .stat-text {
+            font-size: 0.8rem;
+            color: #a3d5ff;
+        }
+        
+        .game-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(114, 137, 218, 0.2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .game-btn:hover {
+            background-color: var(--gaming-purple);
+        }
+        
+        /* ========== قسم المسابقات ========== */
+        .competitions-section {
+            padding: 50px 5% 80px;
+            background-color: var(--primary-dark);
+        }
+        
+        .competitions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .competition-card {
+            background: linear-gradient(135deg, var(--card-bg), rgba(67, 181, 129, 0.1));
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            border: 1px solid rgba(67, 181, 129, 0.2);
+            transition: all 0.4s;
+        }
+        
+        .competition-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(67, 181, 129, 0.2);
+        }
+        
+        .competition-header {
+            background: linear-gradient(to right, var(--gaming-green), #2e8b57);
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .competition-title {
+            font-size: 1.8rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .competition-status {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .competition-body {
+            padding: 30px;
+        }
+        
+        .competition-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .info-label {
+            color: #a3d5ff;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .prize-pool {
+            background-color: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .prize-label {
+            color: #ffcc00;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .prize-amount {
+            color: #ffcc00;
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+        
+        .competition-desc {
+            color: #b3d9ff;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .details-btn {
+            background-color: var(--gaming-green);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+        
+        .details-btn:hover {
+            background-color: #2e8b57;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 181, 129, 0.3);
+        }
+        
+        /* ========== نافذة تفاصيل المسابقة ========== */
+        .competition-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 41, 0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--gaming-green);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalAppear 0.5s ease;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-title {
+            font-size: 2.2rem;
+            color: white;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: #b3d9ff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: white;
+        }
+        
+        .modal-section {
+            margin-bottom: 30px;
+        }
+        
+        .modal-section h3 {
+            color: var(--gaming-green);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(67, 181, 129, 0.3);
+        }
+        
+        .modal-section p {
+            color: #b3d9ff;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .modal-list {
+            list-style: none;
+            padding-right: 20px;
+        }
+        
+        .modal-list li {
+            color: #b3d9ff;
+            margin-bottom: 12px;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .modal-list li:before {
+            content: '•';
+            color: var(--gaming-green);
+            font-size: 1.5rem;
+            position: absolute;
+            right: 0;
+        }
+        
+        .modal-prize-breakdown {
+            background-color: rgba(67, 181, 129, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .prize-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(67, 181, 129, 0.2);
+        }
+        
+        .prize-item:last-child {
+            border-bottom: none;
+        }
+        
+        .prize-rank {
+            color: white;
+            font-weight: 600;
+        }
+        
+        .prize-amount-modal {
+            color: #ffcc00;
+            font-weight: 600;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .join-btn {
+            background: linear-gradient(135deg, var(--gaming-green), #2E7D32);
+            color: white;
+        }
+        
+        .join-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 181, 129, 0.4);
+        }
+        
+        .close-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #b3d9ff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+        
+        /* ========== الفوتر ========== */
+        footer {
+            background-color: #0A1420;
+            padding: 70px 5% 30px;
+            border-top: 1px solid rgba(114, 137, 218, 0.15);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--gaming-purple), var(--gaming-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo p {
+            color: #a3d5ff;
+            line-height: 1.7;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(114, 137, 218, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--gaming-purple);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--gaming-purple);
+            transform: translateY(-5px) rotate(8deg);
+            color: white;
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--gaming-purple);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--gaming-purple), transparent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-links a {
+            color: #b3d9ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gaming-purple);
+            padding-right: 8px;
+        }
+        
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #8bb8e6;
+            font-size: 0.9rem;
+        }
+        
+        /* ========== تأثيرات الحركة ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========== تصميم متجاوب ========== */
+        @media (max-width: 992px) {
+            .banner-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .page-banner {
+                height: 350px;
+                margin-top: 120px;
+            }
+            
+            .banner-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .banner-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .owner-contact {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            
+            .banner-content h1 {
+                font-size: 1.9rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .owners-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* عناصر عائمة للخلفية */
+        .floating-elem {
+            position: absolute;
+            background: rgba(114, 137, 218, 0.1);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .floating-1 {
+            width: 100px;
+            height: 100px;
+            top: 15%;
+            left: 8%;
+            animation: float 20s infinite linear;
+        }
+        
+        .floating-2 {
+            width: 70px;
+            height: 70px;
+            bottom: 20%;
+            right: 10%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(20px, 30px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-15px, 40px) rotate(240deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <div class="logo-text">
+                    <h1>Perfect Community</h1>
+                    <p>مجتمع الألعاب والتقنية</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                         <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">حولنا</a></li>
+    <li><a href="rules.html">القوانين</a></li>
+    <li><a href="discordgaming.html">مجتمع ديسكورد</a></li>
+       
+                <li><a href="#community">المجتمع</a></li>
+                <li><a href="#services">الخدمات</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- بانر الصفحة -->
+    <section class="page-banner">
+        <div class="floating-elem floating-1"></div>
+        <div class="floating-elem floating-2"></div>
+        <div class="banner-content">
+            <h1>مجتمع الألعاب على الديسكورد</h1>
+            <p>انضم إلى أكبر مجتمع ألعاب عربي على منصة الديسكورد، حيث تجد اللاعبين المناسبين، المسابقات المثيرة، وأجواء المرح والتعاون!</p>
+            <a href="https://discord.gg/perfectcommunity" target="_blank" class="discord-join-btn">
+                <i class="fab fa-discord"></i> انضم إلى السيرفر الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value">0+</div>
+                <div class="stat-label">لاعب نشط</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="stat-value">0+</div>
+                <div class="stat-label">لعبة نشطة</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-value">0+</div>
+                <div class="stat-label">مسابقة منعقدة</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-value">يوميًا</div>
+                <div class="stat-label">فعاليات وأنشطة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأونرات -->
+    <section class="owners-section">
+        <div class="section-title">
+            <h2>أونرات ومشرفي المجتمع</h2>
+            <p>تعرف على فريق الإدارة الذي يعمل بجد لضمان تجربة لعب ممتعة وآمنة للجميع</p>
+        </div>
+        
+        <div class="owners-container">
+            <!-- أونر 1 -->
+            <div class="owner-card">
+                <div class="owner-header">
+                    <div class="owner-avatar">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="owner-name">أحمد خالد</h3>
+                    <div class="owner-role">المؤسس والمالك</div>
+                </div>
+                <div class="owner-body">
+                    <p class="owner-desc">مؤسس مجتمع Perfect Community، لاعب محترف  . أسس المجتمع بهدف جمع اللاعبين العرب في مكان واحد.</p>
+                    
+                    <div class="owner-skills">
+                        <span class="skill-tag">Valorant</span>
+                        <span class="skill-tag">CS:GO</span>
+          <span class="skill-tag">اذا رأيته استعذ من شيطان الرجيم </span>
+                        <span class="skill-tag">إدارة المجتمعات</span>
+                    </div>
+                    
+                    <div class="owner-contact">
+                        <button class="contact-btn">
+                            <i class="fas fa-envelope"></i> مراسلة
+                        </button>
+                        <button class="contact-btn">
+                            <i class="fab fa-discord"></i> Discord
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+ 
+            <!-- أونر 3 -->
+            <div class="owner-card">
+                <div class="owner-header">
+                    <div class="owner-avatar">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="owner-name">بلال بلال </h3>
+                    <div class="owner-role">مالك و مؤسس </div>
+                </div>
+                <div class="owner-body">
+                    <p class="owner-desc">مسؤول عن الجانب التقني للسيرفر وإدارة البوتات والتعديلات. مبرمج ومصمم ولاعب محترف في ألعاب الاستراتيجية.</p>
+                    
+                    <div class="owner-skills">
+                        <span class="skill-tag">  روكت ليق</span>
+          <span class="skill-tag">  العاب الحياة </span>
+                        <span class="skill-tag">إدارة السيرفرات</span>
+                    </div>
+                    
+                    <div class="owner-contact">
+                        <button class="contact-btn">
+                            <i class="fas fa-envelope"></i> مراسلة
+                        </button>
+                        <button class="contact-btn">
+                            <i class="fab fa-discord"></i> Discord
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الألعاب المتوفرة -->
+    <section class="games-section">
+        <div class="section-title">
+            <h2>الألعاب المتوفرة في المجتمع</h2>
+            <p>مجتمعنا يدعم مجموعة واسعة من الألعاب الشهيرة، انضم إلى قنوات الألعاب المفضلة لديك!</p>
+        </div>
+        
+        <div class="games-filter">
+            <button class="game-filter-btn active" data-filter="all">جميع الألعاب</button>
+            <button class="game-filter-btn" data-filter="fps">ألعاب الرماية</button>
+            <button class="game-filter-btn" data-filter="moba">ألعاب MOBA</button>
+            <button class="game-filter-btn" data-filter="battle">ألعاب Battle Royale</button>
+            <button class="game-filter-btn" data-filter="mobile">ألعاب الموبايل</button>
+        </div>
+        
+        <div class="games-grid">
+            <!-- لعبة 1 -->
+            <div class="game-card" data-category="fps">
+                <div class="game-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQhbzaozI9HwUzU4ngAqR5Pekn99oTd6knKA&s');">
+                    <div class="game-overlay">
+                        <div class="game-category">FPS</div>
+                    </div>
+                </div>
+                <div class="game-body">
+                    <h3 class="game-title">Valorant</h3>
+                    <p class="game-desc">انضم إلى مجتمع Valorant الخاص بنا وشارك في مباريات تنافسية، تدريبات يومية، ومسابقات دورية مع جوائز قيمة.</p>
+                    
+                    <div class="game-stats">
+                        <div class="game-stat">
+                            <div class="stat-number">0+</div>
+                            <div class="stat-text">لاعب نشط</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="stat-number">0</div>
+                            <div class="stat-text">فريق تنافسي</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="stat-number">...</div>
+                            <div class="stat-text">مسابقات</div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://discord.gg/perfectcommunity" target="_blank" class="game-btn">
+                        <i class="fab fa-discord"></i> انضم إلى قناة Valorant
+                    </a>
+                </div>
+            </div>
+            
+  
+            
+            <!-- لعبة 3 -->
+            <div class="game-card" data-category="battle">
+                <div class="game-image" style="background-image: url('https://i.ytimg.com/vi/adGdyCdvKz4/maxresdefault.jpg');">
+                    <div class="game-overlay">
+                        <div class="game-category">Battle Royale</div>
+                    </div>
+                </div>
+                <div class="game-body">
+                    <h3 class="game-title">Fortnite</h3>
+                    <p class="game-desc">شارك في معارك ساحرة مع أصدقائك، وانضم إلى مسابقات Building والقتال التنافسي مع جوائز أسبوعية.</p>
+                    
+                    <div class="game-stats">
+                        <div class="game-stat">
+                            <div class="stat-number">0+</div>
+                            <div class="stat-text">لاعب نشط</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="stat-number">...</div>
+                            <div class="stat-text">فعاليات</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="stat-number">0</div>
+                            <div class="stat-text">أنماط لعب</div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://discord.gg/perfectcommunity" target="_blank" class="game-btn">
+                        <i class="fab fa-discord"></i> انضم إلى قناة Fortnite
+                    </a>
+                </div>
+            </div>
+            
+            <!-- لعبة 4 -->
+            <div class="game-card" data-category="mobile">
+                <div class="game-image" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjhV2nbNgwaSxokluI2gO2nKjfA2K37B086Q&s');">
+                    <div class="game-overlay">
+                        <div class="game-category">Mobile</div>
+                    </div>
+                </div>
+                <div class="game-body">
+                    <h3 class="game-title">PUBG Mobile</h3>
+                    <p class="game-desc">انضم إلى أكبر مجتمع عربي لـ PUBG Mobile، شارك في السكواد، الدوريات، واستمتع بجوائز قيمة.</p>
+                    
+                    <div class="game-stats">
+                        <div class="game-stat">
+                            <div class="stat-number">0+</div>
+                            <div class="stat-text">لاعب نشط</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="stat-number">0</div>
+                            <div class="stat-text">سكواد منظمة</div>
+                        </div>
+                        <div class="game-stat">
+                            <div class="stat-number">...</div>
+                            <div class="stat-text">مسابقات</div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://discord.gg/perfectcommunity" target="_blank" class="game-btn">
+                        <i class="fab fa-discord"></i> انضم إلى قناة PUBG
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المسابقات -->
+    <section class="competitions-section">
+        <div class="section-title">
+            <h2>المسابقات والفعاليات</h2>
+            <p>استمتع بمجموعة متنوعة من المسابقات ذات الجوائز القيمة التي ننظمها بانتظام</p>
+        </div>
+        
+        <div class="competitions-container">
+        
+            
+            <!-- مسابقة 2 -->
+            <div class="competition-card">
+                <div class="competition-header">
+                    <h3 class="competition-title">
+                        <i class="fas fa-award"></i> مسابقة Fortnite Building
+                    </h3>
+                    <div class="competition-status">قادمة قريبًا</div>
+                </div>
+                <div class="competition-body">
+                    <div class="competition-info">
+                        <div class="info-item">
+                            <div class="info-label">تاريخ البدء</div>
+                            <div class="info-value">... </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">تاريخ الانتهاء</div>
+                            <div class="info-value">...</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">عدد المقاعد</div>
+                            <div class="info-value">0 لاعب</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">نظام المسابقة</div>
+                            <div class="info-value">فردي - بناء سريع</div>
+                        </div>
+                    </div>
+                    
+                    <div class="prize-pool">
+                        <div class="prize-label">مجموع الجوائز</div>
+                        <div class="prize-amount">$0</div>
+                    </div>
+                    
+                    <p class="competition-desc">
+                        مسابقة Building الأسطورية لـ Fortnite! أظهر مهاراتك في البناء السريع والتصميم المعماري. المسابقة فردية وتقام في Creative Mode مع تحديات بناء محددة.
+                    </p>
+                    
+                    <button class="details-btn" data-competition="2">
+                        <i class="fas fa-info-circle"></i> عرض التفاصيل الكاملة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تفاصيل المسابقة -->
+    <div id="competitionModal" class="competition-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalCompetitionTitle">بطولة Valorant الموسمية</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <div class="modal-section">
+                <h3>معلومات عامة</h3>
+                <p id="modalCompetitionDesc">بطولة Valorant الموسمية الأكبر في المجتمع! شارك مع فريقك أو انضم إلى فريق جديد. البطولة تقام بنظام المجموعات ثم الأدوار الإقصائية.</p>
+                
+                <div class="competition-info" style="margin-top: 20px;">
+                    <div class="info-item">
+                        <div class="info-label">تاريخ البدء</div>
+                        <div class="info-value" id="modalStartDate">15 مارس 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">تاريخ الانتهاء</div>
+                        <div class="info-value" id="modalEndDate">30 مارس 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">آخر موعد للتسجيل</div>
+                        <div class="info-value" id="modalRegisterDate">10 مارس 2025</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">مكان المسابقة</div>
+                        <div class="info-value" id="modalLocation">Perfect Community Discord</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h3>قواعد المسابقة</h3>
+                <ul class="modal-list" id="modalRules">
+                    <li>يجب أن يتكون الفريق من 5 لاعبين أساسيين + 2 احتياط</li>
+                    <li>جميع اللاعبين يجب أن يكونوا أعضاء في سيرفر Discord الخاص بنا</li>
+                    <li>يجب أن يكون حساب Valorant للاعبين بخبرة لا تقل عن 50 مستوى</li>
+                    <li>يمنع استخدام أي برامج غير قانونية أو الاستفادة من الثغرات</li>
+                    <li>جميع المباريات ستقام على سيرفرات خاصة بإدارة المسابقة</li>
+                    <li>يجب أن يكون قائد الفريق موجودًا قبل بدء المباراة بـ 15 دقيقة</li>
+                </ul>
+            </div>
+            
+            <div class="modal-section">
+                <h3>تفاصيل الجوائز</h3>
+                <div class="modal-prize-breakdown">
+                    <div class="prize-item">
+                        <span class="prize-rank">المركز الأول</span>
+                        <span class="prize-amount-modal">$0</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">المركز الثاني</span>
+                        <span class="prize-amount-modal">$0</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">المركز الثالث</span>
+                        <span class="prize-amount-modal">$0</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">أفضل لاعب (MVP)</span>
+                        <span class="prize-amount-modal">$0</span>
+                    </div>
+                    <div class="prize-item">
+                        <span class="prize-rank">أفضل قائد فريق</span>
+                        <span class="prize-amount-modal">$0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h3>كيفية المشاركة</h3>
+                <ol class="modal-list" id="modalParticipation">
+                    <li>انضم إلى سيرفر Discord الخاص بـ Perfect Community</li>
+                    <li>اذهب إلى قناة #tournament-registration</li>
+                    <li>املأ النموذج الإلكتروني ببيانات فريقك</li>
+                    <li>انتظر تأكيد التسجيل من الإدارة</li>
+                    <li>احضر الاجتماع التقني قبل بدء البطولة</li>
+                </ol>
+            </div>
+            
+            <div class="modal-actions">
+                <a href="https://discord.gg/perfectcommunity" target="_blank" class="modal-btn join-btn">
+                    <i class="fab fa-discord"></i> التسجيل في المسابقة
+                </a>
+                <button class="modal-btn close-btn" id="modalCloseBtn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Perfect Gaming</h2>
+                <p>أكبر مجتمع ألعاب عربي على منصة الديسكورد. نهدف إلى خلق بيئة آمنة وممتعة للاعبين العرب لمشاركة شغفهم بالألعاب.</p>
+                <div class="social-icons">
+                    <a href="https://discord.gg/perfectcommunity" target="_blank" class="social-icon">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://twitter.com/perfectgaming" target="_blank" class="social-icon">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://youtube.com/perfectgaming" target="_blank" class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://twitch.tv/perfectgaming" target="_blank" class="social-icon">
+                        <i class="fab fa-twitch"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="discordgaming.html"><i class="fas fa-chevron-left"></i> مجتمع الألعاب</a></li>
+                    <li><a href="rules.html"><i class="fas fa-chevron-left"></i> القوانين والعقوبات</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-left"></i> حولنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>معلومات التواصل</h3>
+                <p><i class="fas fa-gamepad"></i> Perfect Gaming Community</p>
+                <p><i class="fab fa-discord"></i> Discord: discord.gg/perfectcommunity</p>
+                <p><i class="fas fa-trophy"></i> للاستفسار عن المسابقات</p>
+                <p><i class="fas fa-headset"></i> الدعم الفني متاح 24/7</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Perfect Gaming Community. جميع الحقوق محفوظة | تم التطوير والتصميم بواسطة فريق Perfect Community</p>
+            <p style="margin-top: 10px;">جميع الألعاب والعناوين هي ملك لأصحابها الأصليين. المجتمع غير مرتبط بأي شركة ألعاب.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== فلترة الألعاب ==========
+        const gameFilterButtons = document.querySelectorAll('.game-filter-btn');
+        const gameCards = document.querySelectorAll('.game-card');
+        
+        gameFilterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filterValue = this.getAttribute('data-filter');
+                
+                // تحديث حالة الأزرار النشطة
+                gameFilterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // تطبيق الفلتر على بطاقات الألعاب
+                gameCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || filterValue === cardCategory) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // ========== نافذة تفاصيل المسابقة ==========
+        const competitionModal = document.getElementById('competitionModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const detailsButtons = document.querySelectorAll('.details-btn');
+        
+        // بيانات المسابقات
+        const competitionsData = {
+
+            2: {
+                title: "مسابقة Fortnite Building",
+                desc: "مسابقة Building الأسطورية لـ Fortnite! أظهر مهاراتك في البناء السريع والتصميم المعماري. المسابقة فردية وتقام في Creative Mode مع تحديات بناء محددة. سيتم تقييم المشاركين بناءً على السرعة والإبداعية والدقة.",
+                startDate: " 0 ",
+                endDate: " 0 ",
+                registerDate: "0 ",
+                location: "Perfect Community Discord - Creative Mode",
+                rules: [
+                    "المسابقة فردية وليست جماعية",
+                    "يمنع استخدام أي برامج مساعدة في البناء",
+                    "يجب أن يتم البناء في الوقت المحدد فقط",
+                    "يتم تقييم المشاركين من قبل لجنة تحكيم مكونة من 3 أعضاء",
+                    "يجب أن يكون اللاعب عضوًا في سيرفر Discord الخاص بنا",
+                    "القرارات النهائية للجنة التحكيم غير قابلة للاستئناف"
+                ],
+                participation: [
+                    "انضم إلى سيرفر Discord الخاص بـ Perfect Community",
+                    "اذهب إلى قناة #fortnite-competition",
+                    "سجل اسمك في القائمة باستخدام الأمر المخصص",
+                    "احصل على رمز الدخول للعالم الإبداعي",
+                    "احضر في الوقت المحدد للمسابقة"
+                ]
+            }
+        };
+        
+        // فتح نافذة تفاصيل المسابقة
+        detailsButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const competitionId = this.getAttribute('data-competition');
+                const competition = competitionsData[competitionId];
+                
+                // تعبئة البيانات في النافذة
+                document.getElementById('modalCompetitionTitle').textContent = competition.title;
+                document.getElementById('modalCompetitionDesc').textContent = competition.desc;
+                document.getElementById('modalStartDate').textContent = competition.startDate;
+                document.getElementById('modalEndDate').textContent = competition.endDate;
+                document.getElementById('modalRegisterDate').textContent = competition.registerDate;
+                document.getElementById('modalLocation').textContent = competition.location;
+                
+                // تعبئة القواعد
+                const rulesList = document.getElementById('modalRules');
+                rulesList.innerHTML = '';
+                competition.rules.forEach(rule => {
+                    const li = document.createElement('li');
+                    li.textContent = rule;
+                    rulesList.appendChild(li);
+                });
+                
+                // تعبئة خطوات المشاركة
+                const participationList = document.getElementById('modalParticipation');
+                participationList.innerHTML = '';
+                competition.participation.forEach(step => {
+                    const li = document.createElement('li');
+                    li.textContent = step;
+                    participationList.appendChild(li);
+                });
+                
+                // إظهار النافذة
+                competitionModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // إغلاق نافذة تفاصيل المسابقة
+        function closeModal() {
+            competitionModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        modalCloseBtn.addEventListener('click', closeModal);
+        
+        // إغلاق النافذة عند النقر خارجها
+        competitionModal.addEventListener('click', function(e) {
+            if (e.target === competitionModal) {
+                closeModal();
+            }
+        });
+        
+        // ========== تأثيرات الظهور عند التمرير ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات الظهور
+        document.querySelectorAll('.owner-card, .game-card, .competition-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== تغيير لون الهيدر عند التمرير ==========
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 150) {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.98)';
+                header.style.padding = '0.8rem 5%';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.95)';
+                header.style.padding = '1rem 5%';
+                header.style.backdropFilter = 'none';
+            }
+        });
+        
+        // ========== تأثيرات التنقل الناعمة ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 120,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+    <script src="sc.js"></script>
+</body>
+</html>

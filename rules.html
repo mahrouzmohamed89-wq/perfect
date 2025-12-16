@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القوانين والعقوبات - Perfect Community | مجتمع التقنية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap">
+    <style>
+        :root {
+            --primary-dark: #0A1929;
+            --primary-blue: #132F4C;
+            --accent-blue: #0059B2;
+            --light-accent: #3399FF;
+            --text-light: #E6F7FF;
+            --gray-bg: #0D1B2A;
+            --card-bg: #1A2C42;
+            --warning-color: #FFA726;
+            --danger-color: #F44336;
+            --success-color: #4CAF50;
+            --info-color: #29B6F6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ========== شريط التنقل ========== */
+        header {
+            background-color: rgba(10, 25, 41, 0.98);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 30, 60, 0.4);
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--light-accent), #80ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #a3d5ff;
+            margin-top: -5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            position: relative;
+            transition: all 0.3s;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--light-accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--light-accent), transparent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* ========== بانر الصفحة ========== */
+        .page-banner {
+            margin-top: 80px;
+            height: 300px;
+            background: 
+                linear-gradient(to bottom, rgba(10, 25, 41, 0.85), rgba(19, 47, 76, 0.9)),
+                url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .banner-content {
+            padding: 2rem;
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .banner-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+        
+        .banner-content p {
+            font-size: 1.3rem;
+            color: #c2e5ff;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        /* ========== نظام فلترة القوانين ========== */
+        .filters-section {
+            padding: 30px 5% 20px;
+            background-color: var(--gray-bg);
+            position: sticky;
+            top: 80px;
+            z-index: 900;
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .filters-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .filters-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--light-accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: #b3d9ff;
+            border: 1px solid rgba(51, 153, 255, 0.2);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .filter-btn:hover {
+            background-color: rgba(51, 153, 255, 0.1);
+            color: var(--light-accent);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-accent));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(51, 153, 255, 0.3);
+        }
+        
+        /* ========== قسم القوانين مع العقوبات ========== */
+        .rules-section {
+            padding: 50px 5% 80px;
+            background-color: var(--gray-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--accent-blue), var(--light-accent));
+            border-radius: 2px;
+        }
+        
+        .rules-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* ترويسة القسم */
+        .rules-category {
+            margin-bottom: 70px;
+            background-color: var(--primary-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(51, 153, 255, 0.15);
+            box-shadow: 0 10px 25px rgba(0, 20, 40, 0.2);
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+        }
+        
+        .rules-category.hidden {
+            display: none;
+        }
+        
+        .category-header {
+            background: linear-gradient(to right, var(--accent-blue), var(--primary-blue));
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            color: white;
+            flex-grow: 1;
+        }
+        
+        .category-penalty-summary {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* القواعد داخل القسم مع العقوبات */
+        .rules-list {
+            padding: 30px;
+        }
+        
+        .rule-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(51, 153, 255, 0.1);
+            display: flex;
+            gap: 20px;
+        }
+        
+        .rule-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .rule-number {
+            min-width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--light-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .rule-content {
+            flex-grow: 1;
+        }
+        
+        .rule-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .rule-content p {
+            color: #b3d9ff;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم العقوبة داخل البطاقة */
+        .rule-penalty {
+            background-color: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .penalty-icon {
+            color: var(--danger-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .penalty-content h5 {
+            color: var(--danger-color);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .penalty-content p {
+            color: #ffb3b3;
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+        
+        /* درجات العقوبات */
+        .penalty-level-1 {
+            background-color: rgba(255, 167, 38, 0.1);
+            border-color: rgba(255, 167, 38, 0.3);
+        }
+        
+        .penalty-level-1 .penalty-icon {
+            color: var(--warning-color);
+        }
+        
+        .penalty-level-1 h5 {
+            color: var(--warning-color);
+        }
+        
+        .penalty-level-1 p {
+            color: #ffe0b2;
+        }
+        
+        .penalty-level-2 {
+            background-color: rgba(244, 67, 54, 0.1);
+            border-color: rgba(244, 67, 54, 0.3);
+        }
+        
+        .penalty-level-3 {
+            background-color: rgba(121, 85, 72, 0.1);
+            border-color: rgba(121, 85, 72, 0.3);
+        }
+        
+        .penalty-level-3 .penalty-icon {
+            color: #795548;
+        }
+        
+        .penalty-level-3 h5 {
+            color: #795548;
+        }
+        
+        .penalty-level-3 p {
+            color: #d7ccc8;
+        }
+        
+        /* ========== نافذة الموافقة الإجبارية ========== */
+        .agreement-modal {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 41, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--light-accent);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalAppear 0.5s ease;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--light-accent);
+        }
+        
+        .modal-header p {
+            color: #b3d9ff;
+            font-size: 1.1rem;
+        }
+        
+        .modal-rules-preview {
+            background-color: rgba(10, 25, 41, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(51, 153, 255, 0.2);
+        }
+        
+        .modal-rules-preview h3 {
+            color: var(--light-accent);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .preview-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .preview-item {
+            background-color: rgba(51, 153, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border-right: 3px solid var(--light-accent);
+        }
+        
+        .preview-item h4 {
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .preview-item p {
+            color: #a3d5ff;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .modal-agreement {
+            margin-top: 30px;
+        }
+        
+        .agreement-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: rgba(10, 25, 41, 0.5);
+            border-radius: 10px;
+        }
+        
+        .agreement-checkbox input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            accent-color: var(--light-accent);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        
+        .agreement-checkbox label {
+            color: #b3d9ff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            line-height: 1.6;
+        }
+        
+        .agreement-checkbox a {
+            color: var(--light-accent);
+            text-decoration: none;
+        }
+        
+        .agreement-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .agree-btn {
+            background: linear-gradient(135deg, var(--success-color), #2E7D32);
+            color: white;
+        }
+        
+        .agree-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .disagree-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #b3d9ff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .disagree-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+        
+        .agree-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* ========== الفوتر ========== */
+        footer {
+            background-color: #0A1420;
+            padding: 70px 5% 30px;
+            border-top: 1px solid rgba(51, 153, 255, 0.15);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--light-accent), #99ddff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo p {
+            color: #a3d5ff;
+            line-height: 1.7;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(51, 153, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--light-accent);
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-5px) rotate(8deg);
+        }
+        
+        .footer-links h3,
+        .footer-contact h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: var(--light-accent);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h3::after,
+        .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-blue), transparent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-links a {
+            color: #b3d9ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--light-accent);
+            padding-right: 8px;
+        }
+        
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #8bb8e6;
+            font-size: 0.9rem;
+        }
+        
+        /* ========== تأثيرات الحركة ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========== تصميم متجاوب ========== */
+        @media (max-width: 992px) {
+            .banner-content h1 {
+                font-size: 2.6rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .filters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .page-banner {
+                height: 280px;
+                margin-top: 120px;
+            }
+            
+            .banner-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .banner-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .rule-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+            
+            .preview-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+            
+            .banner-content h1 {
+                font-size: 1.9rem;
+            }
+            
+            .rules-list {
+                padding: 20px;
+            }
+            
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* عناصر عائمة للخلفية */
+        .floating-elem {
+            position: absolute;
+            background: rgba(51, 153, 255, 0.07);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .floating-1 {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 8%;
+            animation: float 20s infinite linear;
+        }
+        
+        .floating-2 {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            right: 10%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(20px, 30px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-15px, 40px) rotate(240deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        /* قسم الإحصائيات */
+        .rules-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 40px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(51, 153, 255, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--light-accent);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #a3d5ff;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <div class="logo-text">
+                    <h1>Perfect Community</h1>
+                    <p>مجتمع التقنية والإبداع</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                          <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="about.html">حولنا</a></li>
+    <li><a href="rules.html">القوانين</a></li>
+    <li><a href="discordgaming.html">مجتمع ديسكورد</a></li>
+      
+                <li><a href="#community">المجتمع</a></li>
+                <li><a href="#services">الخدمات</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- نافذة الموافقة الإجبارية (تظهر أول مرة فقط) -->
+    <div id="agreementModal" class="agreement-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>مرحباً بك في صفحة القوانين والعقوبات</h2>
+                <p>قبل تصفح القوانين، يجب عليك قراءة والموافقة على الشروط التالية</p>
+            </div>
+            
+            <div class="modal-rules-preview">
+                <h3><i class="fas fa-exclamation-circle"></i> ملاحظة هامة:</h3>
+                <p style="margin-bottom: 20px; color: #ffcc80;">هذه الصفحة تحتوي على جميع القوانين والعقوبات المطبقة في Perfect Community. يجب الموافقة على هذه القوانين قبل المتابعة.</p>
+                
+                <h3><i class="fas fa-gavel"></i> نظرة سريعة على أهم القوانين:</h3>
+                <div class="preview-list">
+                    <div class="preview-item">
+                        <h4>الاحترام المتبادل</h4>
+                        <p>يجب احترام جميع الأعضاء والامتناع عن الإساءة أو التمييز.</p>
+                    </div>
+                    <div class="preview-item">
+                        <h4>منع المحتوى غير القانوني</h4>
+                        <p>يمنع نشر أي محتوى ينتهك القوانين أو حقوق الآخرين.</p>
+                    </div>
+                    <div class="preview-item">
+                        <h4>الشفافية في المعاملات</h4>
+                        <p>يجب الإفصاح عن جميع تفاصيل الخدمات المباعة.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-agreement">
+                <div class="agreement-checkbox">
+                    <input type="checkbox" id="modalAgree">
+                    <label for="modalAgree">
+                        أقر بأني قد قرأت وفهمت جميع <a href="#" id="showAllRules">القوانين والعقوبات</a> الخاصة بـ Perfect Community وأوافق على الالتزام بها كاملة. كما أوافق على أن مخالفة أي من هذه القوانين قد تؤدي إلى تطبيق العقوبات المناسبة بحقي.
+                    </label>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button class="modal-btn disagree-btn" id="disagreeBtn">رفض والخروج</button>
+                    <button class="modal-btn agree-btn" id="modalAgreeBtn" disabled>أوافق وأستمر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بانر الصفحة -->
+    <section class="page-banner">
+        <div class="floating-elem floating-1"></div>
+        <div class="floating-elem floating-2"></div>
+        <div class="banner-content">
+            <h1>القوانين والعقوبات</h1>
+            <p>تعرف على القوانين المنظمة لجميع الأنشطة في Perfect Community والعقوبات المترتبة على مخالفتها</p>
+        </div>
+    </section>
+
+    <!-- نظام فلترة القوانين -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filters-title">
+                <i class="fas fa-filter"></i>
+                <span>فلترة القوانين حسب النوع:</span>
+            </div>
+            
+            <div class="filters-grid">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-layer-group"></i>
+                    <span>عرض الكل</span>
+                </button>
+                <button class="filter-btn" data-filter="purchase">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>قوانين الشراء</span>
+                </button>
+                <button class="filter-btn" data-filter="sale">
+                    <i class="fas fa-cash-register"></i>
+                    <span>قوانين البيع</span>
+                </button>
+                <button class="filter-btn" data-filter="server">
+                    <i class="fas fa-server"></i>
+                    <span>قوانين السيرفر</span>
+                </button>
+                <button class="filter-btn" data-filter="community">
+                    <i class="fas fa-users"></i>
+                    <span>قوانين المجتمع</span>
+                </button>
+                <button class="filter-btn" data-filter="refund">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>استرداد الأموال</span>
+                </button>
+                <button class="filter-btn" data-filter="copyright">
+                    <i class="fas fa-copyright"></i>
+                    <span>حقوق الطبع</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم القوانين مع العقوبات -->
+    <section class="rules-section">
+        <div class="rules-container">
+            <!-- قسم قوانين الشراء -->
+            <div id="purchase" class="rules-category" data-category="purchase">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h2 class="category-title">قوانين الشراء</h2>
+                    <div class="category-penalty-summary">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>4 عقوبات تطبق على المخالفين</span>
+                    </div>
+                </div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-number">1</div>
+                        <div class="rule-content">
+                            <h4>التأكد من الخدمة قبل الشراء</h4>
+                            <p>يجب على المشتري التأكد من تفاصيل الخدمة المطلوبة ومتطلباتها قبل إتمام عملية الشراء. يمكن طلب عرض تجريبي أو أمثلة سابقة للخدمة إن أمكن.</p>
+                            <div class="rule-penalty penalty-level-1">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: تحذير وإلغاء الصفقة</h5>
+                                    <p>في حال عدم التأكد من الخدمة وطلب استرداد الأموال بدون مبرر مقنع، يتم إصدار تحذير أولي وإلغاء الصفقة مع خصم 10% من المبلغ كرسوم إدارية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-number">2</div>
+                        <div class="rule-content">
+                            <h4>دفع المبلغ المتفق عليه</h4>
+                            <p>يجب دفع المبلغ المتفق عليه كاملاً قبل البدء في تقديم الخدمة ما لم يتم الاتفاق على خلاف ذلك. يتم الدفع عبر الوسائل المعتمدة فقط.</p>
+                            <div class="rule-penalty penalty-level-2">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-ban"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: حظر من الشراء</h5>
+                                    <p>عدم دفع المبلغ المتفق عليه بعد طلب الخدمة يؤدي إلى حظر المشتري من إجراء أي عمليات شراء لمدة 30 يوم، وإبلاغ الإدارة عنه.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم قوانين البيع -->
+            <div id="sale" class="rules-category" data-category="sale">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-cash-register"></i>
+                    </div>
+                    <h2 class="category-title">قوانين البيع</h2>
+                    <div class="category-penalty-summary">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>5 عقوبات تطبق على المخالفين</span>
+                    </div>
+                </div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-number">1</div>
+                        <div class="rule-content">
+                            <h4>الشفافية في الوصف</h4>
+                            <p>يجب على البائع وصف الخدمة المعروضة بدقة ووضوح، مع ذكر جميع التفاصيل والمحدوديات إن وجدت. أي إخفاء لمعلومات مؤثرة قد يؤدي إلى إلغاء الصفقة.</p>
+                            <div class="rule-penalty penalty-level-2">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-ban"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: إلغاء الصفقة وخصم من التقييم</h5>
+                                    <p>الإخفاء المتعمد للمعلومات يؤدي إلى إلغاء الصفقة، استرداد كامل المبلغ للمشتري، وخفض تقييم البائع 2 نجمات.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-number">2</div>
+                        <div class="rule-content">
+                            <h4>تحديد السعر بوضوح</h4>
+                            <p>يجب تحديد سعر الخدمة بشكل واضح، مع ذكر ما إذا كان السعر نهائياً أو قابلاً للتفاوض. أي تكاليف إضافية يجب ذكرها بشكل منفصل.</p>
+                            <div class="rule-penalty penalty-level-1">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: تحذير وتعديل السعر</h5>
+                                    <p>عدم ذكر التكاليف الإضافية يؤدي إلى إصدار تحذير للبائع وإجباره على الالتزام بالسعر المعلن دون أي إضافات.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم قوانين السيرفر -->
+            <div id="server" class="rules-category" data-category="server">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h2 class="category-title">قوانين السيرفر</h2>
+                    <div class="category-penalty-summary">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>6 عقوبات تطبق على المخالفين</span>
+                    </div>
+                </div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-number">1</div>
+                        <div class="rule-content">
+                            <h4>احترام جميع الأعضاء</h4>
+                            <p>يجب على جميع الأعضاء احترام بعضهم البعض والامتناع عن استخدام الألفاظ النابية أو التمييزية أو المسيئة بأي شكل من الأشكال.</p>
+                            <div class="rule-penalty penalty-level-1">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: تحذير وإزالة المحتوى</h5>
+                                    <p>الاستخدام الأول للألفاظ النابية يؤدي إلى تحذير رسمي وإزالة المحتوى المسيء. في حالة التكرار، تزيد العقوبة.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rule-item">
+                        <div class="rule-number">2</div>
+                        <div class="rule-content">
+                            <h4>منع المحتوى غير القانوني</h4>
+                            <p>يمنع نشر أو تبادل أي محتوى غير قانوني، مسيء، أو ينتهك حقوق الآخرين. يشمل ذلك المحتوى الإباحي، العنصري، أو المحمي بحقوق الطبع.</p>
+                            <div class="rule-penalty penalty-level-3">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-user-slash"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: حظر فوري ودائم</h5>
+                                    <p>نشر محتوى غير قانوني يؤدي إلى حظر فوري ودائم من السيرفر، مع الاحتفاظ بالحق في اتخاذ إجراءات قانونية إن لزم الأمر.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم قوانين المجتمع -->
+            <div id="community" class="rules-category" data-category="community">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="category-title">قوانين المجتمع</h2>
+                    <div class="category-penalty-summary">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>4 عقوبات تطبق على المخالفين</span>
+                    </div>
+                </div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-number">1</div>
+                        <div class="rule-content">
+                            <h4>الهدف التعليمي والبنّاء</h4>
+                            <p>يهدف المجتمع إلى تبادل المعرفة والخبرات بشكل بنّاء. يجب أن تهدف المشاركات إلى الفائدة والتعليم وليس الإساءة أو النقد الهدام.</p>
+                            <div class="rule-penalty penalty-level-1">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: تحذير وإزالة المشاركة</h5>
+                                    <p>المشاركات الهدامة أو غير البناءة يتم إزالتها مع إصدار تحذير للمستخدم. التكرار يؤدي إلى تقييد قدرة المستخدم على النشر.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم استرداد الأموال -->
+            <div id="refund" class="rules-category" data-category="refund">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h2 class="category-title">سياسة استرداد الأموال</h2>
+                    <div class="category-penalty-summary">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>3 عقوبات تطبق على المخالفين</span>
+                    </div>
+                </div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-number">1</div>
+                        <div class="rule-content">
+                            <h4>شروط الاسترداد</h4>
+                            <p>يحق للمشتري طلب استرداد المبلغ المدفوع في حال عدم تنفيذ الخدمة كما تم الاتفاق عليه، أو في حال تأخر التسليم بشكل كبير دون مبرر مقبول.</p>
+                            <div class="rule-penalty penalty-level-2">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-ban"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: للبائع المخالف</h5>
+                                    <p>رفض الاسترداد المشروع يؤدي إلى تدخل الإدارة لصالح المشتري، مع خصم 20% من رصيد البائع كغرامة وإصدار تحذير له.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم حقوق الطبع والنشر -->
+            <div id="copyright" class="rules-category" data-category="copyright">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-copyright"></i>
+                    </div>
+                    <h2 class="category-title">حقوق الطبع والنشر</h2>
+                    <div class="category-penalty-summary">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>4 عقوبات تطبق على المخالفين</span>
+                    </div>
+                </div>
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-number">1</div>
+                        <div class="rule-content">
+                            <h4>احترام حقوق الملكية الفكرية</h4>
+                            <p>يحظر نشر أو توزيع أي محتوى ينتهك حقوق الملكية الفكرية للآخرين بما في ذلك البرامج، الصور، النصوص، أو أي محتوى محمي بحقوق الطبع.</p>
+                            <div class="rule-penalty penalty-level-3">
+                                <div class="penalty-icon">
+                                    <i class="fas fa-user-slash"></i>
+                                </div>
+                                <div class="penalty-content">
+                                    <h5>العقوبة: حظر دائم وإجراءات قانونية</h5>
+                                    <p>انتهاك حقوق الطبع والنشر يؤدي إلى حظر دائم فوري، مع إبلاغ صاحب الحقوق وحفظ الحق في اتخاذ إجراءات قانونية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Perfect Community</h2>
+                <p>أكبر مجتمع تقني عربي يجمع المطورين والمصممين والمبدعين تحت مظلة واحدة. نهدف لخلق بيئة تعليمية وتفاعلية لنشر المعرفة التقنية.</p>
+                <div class="social-icons">
+                    <a href="https://discord.gg/example" target="_blank" class="social-icon">
+                        <i class="fab fa-discord"></i>
+                    </a>
+            </div>
+            
+            <div class="footer-links">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                    <li><a href="rules.html"><i class="fas fa-chevron-left"></i> القوانين والعقوبات</a></li>
+                    <li><a href="index.html#community"><i class="fas fa-chevron-left"></i> المجتمع</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>معلومات التواصل</h3>
+                <p><i class="fas fa-users"></i> مجتمع Perfect Community</p>
+                <p><i class="fas fa-headset"></i> الدعم متاح 24/7 على الديسكورد</p>
+                <p><i class="fas fa-envelope"></i> </p>
+                <p><i class="fas fa-gavel"></i> للإبلاغ عن مخالفات القوانين</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Perfect Community. جميع الحقوق محفوظة | تم التطوير والتصميم بواسطة فريق Perfect Community</p>
+            <p style="margin-top: 10px;">جميع القوانين والعقوبات خاضعة للتحديث والتعديل دون إشعار مسبق</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== نظام الموافقة الإجبارية ==========
+        const agreementModal = document.getElementById('agreementModal');
+        const modalAgreeCheckbox = document.getElementById('modalAgree');
+        const modalAgreeBtn = document.getElementById('modalAgreeBtn');
+        const disagreeBtn = document.getElementById('disagreeBtn');
+        const showAllRulesLink = document.getElementById('showAllRules');
+        
+        // التحقق مما إذا كان المستخدم وافق مسبقاً
+        const hasAgreed = localStorage.getItem('rulesAgreed') === 'true';
+        
+        // إذا لم يوافق مسبقاً، عرض نافذة الموافقة
+        if (!hasAgreed) {
+            agreementModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // منع التمرير
+        } else {
+            agreementModal.style.display = 'none';
+        }
+        
+        // تفعيل زر الموافقة عند تحديد خانة الاختيار
+        modalAgreeCheckbox.addEventListener('change', function() {
+            modalAgreeBtn.disabled = !this.checked;
+        });
+        
+        // زر الموافقة
+        modalAgreeBtn.addEventListener('click', function() {
+            if (!modalAgreeCheckbox.checked) return;
+            
+            // حفظ حالة الموافقة
+            localStorage.setItem('rulesAgreed', 'true');
+            localStorage.setItem('agreementDate', new Date().toISOString());
+            
+            // إغلاق النافذة
+            agreementModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // إعادة التمرير
+            
+            // عرض رسالة ترحيب
+            alert('شكراً لموافقتك على قوانين وعقوبات Perfect Community. يمكنك الآن تصفح جميع القوانين.');
+        });
+        
+        // زر الرفض (الخروج من الصفحة)
+        disagreeBtn.addEventListener('click', function() {
+            if (confirm('رفض القوانين يعني أنك لا تستطيع استخدام خدمات Perfect Community. هل تريد المغادرة؟')) {
+                // التوجيه للصفحة الرئيسية
+                window.location.href = 'index.html';
+            }
+        });
+        
+        // رابط عرض جميع القوانين
+        showAllRulesLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            // إغلاق النافذة والتمرير لقسم القوانين
+            agreementModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            window.scrollTo({
+                top: document.querySelector('.rules-section').offsetTop - 100,
+                behavior: 'smooth'
+            });
+        });
+        
+        // ========== نظام فلترة القوانين ==========
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const ruleCategories = document.querySelectorAll('.rules-category');
+        
+        // تطبيق الفلتر
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filterValue = this.getAttribute('data-filter');
+                
+                // تحديث حالة الأزرار النشطة
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // تطبيق الفلتر على القوانين
+                ruleCategories.forEach(category => {
+                    const categoryType = category.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || filterValue === categoryType) {
+                        category.classList.remove('hidden');
+                        setTimeout(() => {
+                            category.style.opacity = '1';
+                            category.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        category.style.opacity = '0';
+                        category.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            category.classList.add('hidden');
+                        }, 300);
+                    }
+                });
+                
+                // إذا كان الفلتر غير "عرض الكل"، التمرير للقسم
+                if (filterValue !== 'all') {
+                    const targetCategory = document.getElementById(filterValue);
+                    if (targetCategory) {
+                        setTimeout(() => {
+                            window.scrollTo({
+                                top: targetCategory.offsetTop - 150,
+                                behavior: 'smooth'
+                            });
+                        }, 350);
+                    }
+                }
+            });
+        });
+        
+        // ========== تأثيرات التنقل الناعمة ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 120,
+                        behavior: 'smooth'
+                    });
+                    
+                    // تحديث الفلتر النشط
+                    const category = targetElement.getAttribute('data-category');
+                    if (category) {
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        document.querySelector(`.filter-btn[data-filter="${category}"]`).classList.add('active');
+                        
+                        // تطبيق الفلتر
+                        ruleCategories.forEach(cat => {
+                            const catType = cat.getAttribute('data-category');
+                            if (category !== catType) {
+                                cat.style.opacity = '0';
+                                cat.style.transform = 'translateY(20px)';
+                                setTimeout(() => {
+                                    cat.classList.add('hidden');
+                                }, 300);
+                            } else {
+                                cat.classList.remove('hidden');
+                                setTimeout(() => {
+                                    cat.style.opacity = '1';
+                                    cat.style.transform = 'translateY(0)';
+                                }, 10);
+                            }
+                        });
+                    }
+                }
+            });
+        });
+        
+        // ========== تغيير لون الهيدر عند التمرير ==========
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 150) {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.98)';
+                header.style.padding = '0.8rem 5%';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 25, 41, 0.95)';
+                header.style.padding = '1rem 5%';
+                header.style.backdropFilter = 'none';
+            }
+        });
+        
+        // ========== تأثيرات ظهور العناصر عند التمرير ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات الظهور
+        document.querySelectorAll('.rules-category').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // ========== البحث عن تاريخ الموافقة وعرضه ==========
+        window.addEventListener('load', function() {
+            const agreementDate = localStorage.getItem('agreementDate');
+            if (agreementDate) {
+                const date = new Date(agreementDate);
+                const formattedDate = date.toLocaleDateString('ar-SA');
+                console.log(`وافقت على القوانين في: ${formattedDate}`);
+            }
+        });
+    </script>
+ <!-- نظام الحماية والتسجيل -->
+<!-- نظام الحماية والتنقل السلس -->
+<script src="sc.js"></script>
+
+<!-- إضافة أنماط للرسوم المتحركة -->
+<style>
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* إخفاء المؤشر عند التحميل */
+    .pc-loading * {
+        cursor: wait !important;
+    }
+</style>
+</body>
+</html>
